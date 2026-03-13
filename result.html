@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🌾 RICE GUARD - Result</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: url("{{ url_for('static', filename='bg.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        h1 { color: green; font-size: 40px; }
+        h2 { color: red; font-size: 28px; }
+
+        img {
+            width: 350px;
+            margin: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px gray;
+        }
+
+        .box {
+            font-size: 20px;
+            margin: 15px auto;
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 700px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 8px;
+            cursor: pointer;
+        }
+
+        .back {
+            background: green;
+            color: white;
+            text-decoration: none;
+        }
+
+        button#playBtn {
+            background: orange;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+    </style>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>🌾 RICE GUARD</h1>
+<h2>Prediction: {{ result }}</h2>
+
+<img src="{{ image_path }}" alt="Leaf Image">
+
+<h3>Select Language</h3>
+<label><input type="radio" name="lang" value="en" checked> English</label>
+<label><input type="radio" name="lang" value="kn"> Kannada</label>
+
+<div class="box">
+    <p id="desc"></p>
+    <p id="remedy"></p>
+</div>
+
+<div class="box">
+    <h3>🌿 Leaf Effect Level</h3>
+    <canvas id="chart"></canvas>
+</div>
+
+<button id="playBtn">🔊 Play Audio</button>
+<a href="/home"><button class="back">⬅ Back to Home</button></a>
+
+<audio id="audio_en" src="{{ audio_en }}"></audio>
+<audio id="audio_kn" src="{{ audio_kn }}"></audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ===== ELEMENTS =====
+    const descBox = document.getElementById("desc");
+    const remedyBox = document.getElementById("remedy");
+    const audioEN = document.getElementById("audio_en");
+    const audioKN = document.getElementById("audio_kn");
+
+    const descEN = `{{ desc_en }}`;
+    const remedyEN = `{{ remedy_en }}`;
+    const descKN = `{{ desc_kn }}`;
+    const remedyKN = `{{ remedy_kn }}`;
+
+    // ===== LANGUAGE SWITCH =====
+    function updateLang() {
+        const lang = document.querySelector('input[name="lang"]:checked').value;
+        if (lang === "en") {
+            descBox.innerHTML = "<b>Description:</b> " + descEN;
+            remedyBox.innerHTML = "<b>Remedy:</b> " + remedyEN;
+        } else {
+            descBox.innerHTML = "<b>ವಿವರಣೆ:</b> " + descKN;
+            remedyBox.innerHTML = "<b>ಪರಿಹಾರ:</b> " + remedyKN;
+        }
+    }
+
+    document.querySelectorAll('input[name="lang"]').forEach(r =>
+        r.addEventListener("change", updateLang)
+    );
+
+    updateLang();
+
+    // ===== AUDIO PLAY =====
+    function playAudio() {
+        const lang = document.querySelector('input[name="lang"]:checked').value;
+        audioEN.pause(); audioKN.pause();
+        audioEN.currentTime = 0; audioKN.currentTime = 0;
+        if (lang === "en") audioEN.play();
+        else audioKN.play();
+    }
+
+    document.getElementById("playBtn").addEventListener("click", playAudio);
+
+    // ===== SAFE CHART =====
+    const probsData = JSON.parse('{{ probs | tojson | safe }}');
+    const labelData = JSON.parse('{{ labels | tojson | safe }}');
+
+    if (probsData && labelData) {
+        new Chart(document.getElementById("chart"), {
+            type: "bar",
+            data: {
+                labels: labelData,
+                datasets: [{
+                    label: 'Confidence (%)',
+                    data: probsData,
+                    backgroundColor: 'rgba(34, 139, 34, 0.6)',
+                    borderColor: 'rgba(0, 100, 0, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+
+});
+</script>
+
+</body>
+</html>

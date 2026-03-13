@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rice Guard Home</title>
+
+    <style>
+        body{
+            text-align:center;
+            font-family:Arial;
+
+            /* background restored */
+            background:url("{{ url_for('static', filename='bg.jpg') }}") no-repeat center center fixed;
+            background-size:cover;
+        }
+
+        .box{
+            background:rgba(255,255,255,0.85);
+            width:450px;
+            margin:120px auto;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 15px black;
+        }
+
+        h2{
+            color:green;
+            margin-bottom:20px;
+        }
+
+        input[type="file"]{
+            margin:15px;
+            font-size:16px;
+        }
+
+        button{
+            padding:10px 25px;
+            font-size:16px;
+            background:green;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🌾 Upload Rice Leaf Image</h2>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required><br>
+        <button type="submit">Predict Disease</button>
+    </form>
+</div>
+
+</body>
+</html>

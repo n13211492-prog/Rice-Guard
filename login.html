@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rice Guard Login</title>
+
+    <style>
+        body{
+            text-align:center;
+            font-family:Arial;
+
+            /* ⭐ background restored */
+            background:url("{{ url_for('static', filename='bg.jpg') }}") no-repeat center center fixed;
+            background-size:cover;
+        }
+
+        .box{
+            background:rgba(255,255,255,0.85);
+            width:350px;
+            margin:120px auto;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 15px black;
+        }
+
+        h2{
+            color:green;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin:8px;
+            font-size:16px;
+            border-radius:6px;
+            border:1px solid gray;
+        }
+
+        button{
+            padding:10px 25px;
+            font-size:16px;
+            background:green;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🌾 Rice Guard Login</h2>
+
+    <form method="POST">
+        <input name="username" placeholder="Username" required><br>
+        <input type="password" name="password" placeholder="Password" required><br>
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+</body>
+</html>
